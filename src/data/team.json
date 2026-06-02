@@ -1,0 +1,37 @@
+{
+  "members": [
+    {
+      "name": "Anirudha",
+      "role": "ML Engineer",
+      "contributions": ["GAN architecture design", "cGAN implementation", "Training loop"]
+    },
+    {
+      "name": "Neha",
+      "role": "Research Engineer",
+      "contributions": ["Continual learning protocol", "Classifier implementation", "Evaluation"]
+    },
+    {
+      "name": "Ramya",
+      "role": "Data Engineer",
+      "contributions": ["Dataset preprocessing", "Feature extraction", "Experiment management"]
+    },
+    {
+      "name": "Tarang",
+      "role": "ML Engineer",
+      "contributions": ["WGAN-GP training", "Ablation studies", "Results analysis"]
+    },
+    {
+      "name": "Yashashwini",
+      "role": "Research Engineer",
+      "contributions": ["Root cause analysis", "Visualization", "Documentation"]
+    }
+  ],
+  "mentor": {
+    "name": "Dr. Badrinath",
+    "title": "Faculty Advisor",
+    "institution": "KMIT"
+  },
+  "institution": "KMIT",
+  "course": "Major Project",
+  "year": "2025"
+}

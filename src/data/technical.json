@@ -1,0 +1,68 @@
+{
+  "sections": [
+    {
+      "title": "Dataset",
+      "items": [
+        { "key": "Dataset", "value": "EMBER (Endgame Malware BEnchmark for Research)", "note": "Feature-extracted PE file dataset" },
+        { "key": "Feature Dimension", "value": "2,381 raw → 256 (PCA-reduced)" },
+        { "key": "Total Classes", "value": "100 malware families" },
+        { "key": "Samples per Class", "value": "1,000 (stratified subsample)" },
+        { "key": "Total Training Samples", "value": "100,000" },
+        { "key": "Train / Val / Test Split", "value": "70% / 10% / 20%" },
+        { "key": "Tasks", "value": "11 (10 new classes per task)" },
+        { "key": "Classes per Task", "value": "10 (incremental)" }
+      ]
+    },
+    {
+      "title": "GAN Hyperparameters",
+      "items": [
+        { "key": "GAN Type", "value": "WGAN-GP (Wasserstein GAN with Gradient Penalty)" },
+        { "key": "Generator Architecture", "value": "MLP: z+c → 256 → 512 → 256 → x" },
+        { "key": "Discriminator Architecture", "value": "MLP: x+c → 256 → 128 → 64 → 1" },
+        { "key": "Noise Dimension", "value": "128" },
+        { "key": "Class Embedding Dimension", "value": "64 (cGAN only)" },
+        { "key": "Gradient Penalty λ", "value": "10" },
+        { "key": "Critic Steps per Generator Step", "value": "5" },
+        { "key": "GAN Learning Rate", "value": "0.0001 (Adam, β1=0, β2=0.9)" },
+        { "key": "GAN Batch Size", "value": "64" },
+        { "key": "GAN Epochs per Task", "value": "50" }
+      ]
+    },
+    {
+      "title": "Classifier Hyperparameters",
+      "items": [
+        { "key": "Architecture", "value": "ResNet-style MLP with skip connections" },
+        { "key": "Hidden Dimensions", "value": "256 → 512 → 256" },
+        { "key": "Output Head", "value": "Dynamic softmax (expands per task)" },
+        { "key": "Learning Rate", "value": "0.001 (Adam)" },
+        { "key": "Batch Size", "value": "128 (50% real, 50% replay)" },
+        { "key": "Classifier Epochs per Task", "value": "30" },
+        { "key": "Replay Samples per Class", "value": "500" },
+        { "key": "Dropout", "value": "0.3" }
+      ]
+    },
+    {
+      "title": "Hardware & Infrastructure",
+      "items": [
+        { "key": "Primary Compute", "value": "Google Colab Pro (NVIDIA T4, 15GB VRAM)" },
+        { "key": "Secondary Compute", "value": "NVIDIA RTX 3060 (local, 12GB VRAM)" },
+        { "key": "RAM", "value": "12.7 GB (Colab standard)" },
+        { "key": "Storage", "value": "Google Drive (100GB)" },
+        { "key": "Framework", "value": "PyTorch 2.1.0" },
+        { "key": "CUDA Version", "value": "12.1" },
+        { "key": "Total Training Time", "value": "~40 hours (all experiments)" }
+      ]
+    },
+    {
+      "title": "Evaluation Protocol",
+      "items": [
+        { "key": "Metric", "value": "Mean Accuracy across all tasks" },
+        { "key": "Evaluation Frequency", "value": "After each task on all seen classes" },
+        { "key": "Test Set", "value": "Held-out 20% per class, never used in training" },
+        { "key": "Forgetting Rate", "value": "Average accuracy drop per class after subsequent tasks" },
+        { "key": "Seeds", "value": "3 runs per experiment (seed 42, 123, 456)" },
+        { "key": "Reported Results", "value": "Mean across 3 seeds" }
+      ]
+    }
+  ]
+}

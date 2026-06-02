@@ -1,0 +1,126 @@
+{
+  "phases": [
+    {
+      "id": "planning",
+      "phase": "01",
+      "label": "Planning",
+      "dateRange": "Week 1",
+      "status": "complete",
+      "color": "#2563EB",
+      "deliverables": [
+        "Project scope definition",
+        "Literature review of MalCL paper",
+        "Continual learning background research",
+        "Task breakdown and timeline"
+      ],
+      "findings": "Identified catastrophic forgetting as the core challenge. GAN-based generative replay selected as approach to reproduce."
+    },
+    {
+      "id": "requirements",
+      "phase": "02",
+      "label": "Requirements",
+      "dateRange": "Week 1–2",
+      "status": "complete",
+      "color": "#2563EB",
+      "deliverables": [
+        "Dataset selection (MalImg / EMBER)",
+        "Evaluation protocol design",
+        "Hardware requirements assessed",
+        "Baseline metrics defined"
+      ],
+      "findings": "EMBER feature vectors chosen for compute efficiency. 11-task protocol with 100 malware families adopted from paper."
+    },
+    {
+      "id": "design",
+      "phase": "03",
+      "label": "Design",
+      "dateRange": "Week 2–3",
+      "status": "complete",
+      "color": "#2563EB",
+      "deliverables": [
+        "GAN architecture specification",
+        "Classifier architecture",
+        "Replay pipeline design",
+        "Training protocol"
+      ],
+      "findings": "WGAN-GP selected for training stability. Dynamic output head expansion designed for incremental class addition."
+    },
+    {
+      "id": "implementation",
+      "phase": "04",
+      "label": "Implementation",
+      "dateRange": "Week 3–5",
+      "status": "complete",
+      "color": "#0F766E",
+      "deliverables": [
+        "Full GAN training loop",
+        "Classifier with dynamic head",
+        "L1_C_Mean filtering",
+        "Feature Matching Loss",
+        "Checkpoint system",
+        "Evaluation harness"
+      ],
+      "findings": "Initial centroid bug found and fixed. Checkpoint system critical due to Colab session limits."
+    },
+    {
+      "id": "testing",
+      "phase": "05",
+      "label": "Testing & Baseline",
+      "dateRange": "Week 5–6",
+      "status": "complete",
+      "color": "#0F766E",
+      "deliverables": [
+        "Paper reproduction results",
+        "Baseline comparisons",
+        "Ablation studies",
+        "Performance profiling"
+      ],
+      "findings": "Paper method achieved ~41% mean accuracy. Significantly below 54.5% paper target. Triggered root cause investigation."
+    },
+    {
+      "id": "root_cause",
+      "phase": "06",
+      "label": "Root Cause Analysis",
+      "dateRange": "Week 6–7",
+      "status": "complete",
+      "color": "#EA580C",
+      "deliverables": [
+        "GAN quality metrics (FID)",
+        "Sample visualization analysis",
+        "Class distribution analysis",
+        "Hypothesis formulation"
+      ],
+      "findings": "GAN quality was acceptable. Root cause identified: class ambiguity from unconditional replay. Unlabeled synthetic samples mixed across classes."
+    },
+    {
+      "id": "cgan_extension",
+      "phase": "07",
+      "label": "Conditional GAN Extension",
+      "dateRange": "Week 7–9",
+      "status": "complete",
+      "color": "#7C3AED",
+      "deliverables": [
+        "cGAN architecture implementation",
+        "Class-conditional training",
+        "Hybrid replay strategy",
+        "Ablation: with/without filtering"
+      ],
+      "findings": "Class conditioning eliminated ambiguity. L1_C_Mean filtering no longer needed. Dramatic accuracy improvement observed."
+    },
+    {
+      "id": "evaluation",
+      "phase": "08",
+      "label": "Final Evaluation",
+      "dateRange": "Week 9–10",
+      "status": "complete",
+      "color": "#0F766E",
+      "deliverables": [
+        "Full 11-task evaluation",
+        "All method comparisons",
+        "Statistical analysis",
+        "Final results: 72.0% mean accuracy"
+      ],
+      "findings": "cGAN Hybrid achieved 72.0% mean accuracy — 17.5 percentage points above the paper target of 54.5%."
+    }
+  ]
+}

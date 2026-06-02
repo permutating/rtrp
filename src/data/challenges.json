@@ -1,0 +1,68 @@
+{
+  "challenges": [
+    {
+      "id": "gpu_oom",
+      "challenge": "GPU Out-of-Memory (OOM)",
+      "cause": "Large discriminator with 512-channel dense layers exceeded 15GB VRAM on Colab T4",
+      "solution": "Reduced discriminator hidden dimensions from 512→256→128 to 256→128→64. Applied gradient checkpointing.",
+      "impact": "Enabled training on 100 classes without memory errors",
+      "category": "hardware"
+    },
+    {
+      "id": "training_speed",
+      "challenge": "Prohibitively Slow Training",
+      "cause": "Full EMBER dataset (100k+ samples) made each task epoch take 45+ minutes",
+      "solution": "Stratified subsampling: 1,000 samples per class per task. Maintained class balance with reproducible seeds.",
+      "impact": "Reduced per-task training time from 45min to ~8min",
+      "category": "training"
+    },
+    {
+      "id": "colab_disconnects",
+      "challenge": "Colab Session Timeouts",
+      "cause": "12-hour Colab runtime limit interrupted multi-task training runs mid-experiment",
+      "solution": "Implemented per-task checkpoint system saving model state, optimizer, and task history to Google Drive after each task.",
+      "impact": "Experiments resumable from any checkpoint with zero data loss",
+      "category": "infrastructure"
+    },
+    {
+      "id": "centroid_bug",
+      "challenge": "Centroid Computation Bug",
+      "cause": "L1_C_Mean centroids computed on raw features before normalization, causing incorrect distance filtering",
+      "solution": "Fixed by computing centroids on normalized feature space. Applied same normalization pipeline as training data.",
+      "impact": "Fixed initial accuracy collapse from ~8% to ~41% in paper reproduction",
+      "category": "research"
+    },
+    {
+      "id": "class_ambiguity",
+      "challenge": "Class Ambiguity in Replay",
+      "cause": "Unconditional GAN generates samples without class labels. L1_C_Mean filtering insufficient to resolve ambiguity at 100 classes.",
+      "solution": "Designed conditional GAN (cGAN) with class embedding concatenated to noise. Each generation is explicitly class-labeled.",
+      "impact": "Mean accuracy improved from 41.2% to 72.0% — the breakthrough result",
+      "category": "research"
+    },
+    {
+      "id": "gan_stability",
+      "challenge": "GAN Training Instability",
+      "cause": "Standard GAN loss (BCE) caused mode collapse and vanishing gradients at >50 classes",
+      "solution": "Switched to WGAN-GP (Wasserstein GAN with Gradient Penalty). Applied spectral normalization to discriminator.",
+      "impact": "Eliminated mode collapse. Consistent convergence across all 11 tasks",
+      "category": "training"
+    },
+    {
+      "id": "dynamic_head",
+      "challenge": "Expanding Classifier Output",
+      "cause": "Standard classifiers have fixed output dimensions; new classes require architecture changes",
+      "solution": "Implemented dynamic output head expansion: new neurons added to softmax layer each task. Previous weights preserved.",
+      "impact": "Clean incremental class addition without re-initializing classifier",
+      "category": "training"
+    },
+    {
+      "id": "evaluation_protocol",
+      "challenge": "Inconsistent Evaluation Protocol",
+      "cause": "Paper evaluated on 'all seen classes' but implementation evaluated on 'current task classes' — different metrics",
+      "solution": "Standardized evaluation to test on all classes seen so far after each task, matching paper protocol exactly.",
+      "impact": "Enabled direct comparison with paper-reported numbers",
+      "category": "research"
+    }
+  ]
+}

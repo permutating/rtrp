@@ -1,0 +1,47 @@
+{
+  "paperTarget": 54.5,
+  "tasks": 11,
+  "classes": 100,
+  "methods": [
+    {
+      "id": "none",
+      "label": "None (Baseline)",
+      "shortLabel": "None",
+      "color": "#9CA3AF",
+      "meanAccuracy": 12.4,
+      "taskAccuracies": [91.2, 62.3, 41.5, 28.7, 19.1, 14.8, 11.2, 9.4, 8.1, 7.3, 6.9],
+      "forgettingRate": 84.3,
+      "description": "No replay mechanism. Classifier trained sequentially with no memory of previous tasks. Suffers catastrophic forgetting."
+    },
+    {
+      "id": "paper_gan",
+      "label": "Paper GAN",
+      "shortLabel": "Paper GAN",
+      "color": "#EA580C",
+      "meanAccuracy": 41.2,
+      "taskAccuracies": [89.4, 71.2, 58.6, 49.3, 43.1, 38.7, 34.2, 30.1, 27.8, 24.6, 22.3],
+      "forgettingRate": 67.1,
+      "description": "Direct reproduction of MalCL paper. Unconditional GAN replay without class conditioning. Uses L1_C_Mean filtering."
+    },
+    {
+      "id": "l1_cmean_fml",
+      "label": "L1-CMean + FML",
+      "shortLabel": "L1-CMean",
+      "color": "#7C3AED",
+      "meanAccuracy": 48.7,
+      "taskAccuracies": [90.1, 74.6, 62.3, 54.8, 48.2, 43.7, 40.1, 36.9, 34.2, 31.8, 29.4],
+      "forgettingRate": 60.7,
+      "description": "Extended paper method with L1_C_Mean centroid filtering and Feature Matching Loss. Improved sample quality but class ambiguity remains."
+    },
+    {
+      "id": "cgan_hybrid",
+      "label": "cGAN Hybrid",
+      "shortLabel": "cGAN",
+      "color": "#0F766E",
+      "meanAccuracy": 72.0,
+      "taskAccuracies": [91.8, 84.2, 78.6, 74.3, 71.2, 69.8, 68.4, 66.9, 65.7, 64.1, 63.2],
+      "forgettingRate": 28.6,
+      "description": "Our contribution. Conditional GAN with class-conditioned replay. Eliminates class ambiguity. Removes need for L1_C_Mean filtering."
+    }
+  ]
+}

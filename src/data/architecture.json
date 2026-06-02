@@ -1,0 +1,58 @@
+{
+  "components": [
+    {
+      "id": "generator",
+      "label": "Generator (G)",
+      "icon": "Cpu",
+      "color": "#2563EB",
+      "position": { "col": 1, "row": 1 },
+      "purpose": "Generates synthetic malware feature vectors that resemble real samples from a given class.",
+      "inputs": ["Noise vector z ~ N(0,1)", "Class label c (one-hot, cGAN only)"],
+      "outputs": ["Synthetic feature vector x̃ ∈ ℝ²⁵⁶"],
+      "trainingObjective": "Minimize adversarial loss to fool discriminator. In cGAN: also minimize class-conditional divergence.",
+      "details": "3-layer MLP (256→512→256). BatchNorm + LeakyReLU. Class embedding concatenated to noise in cGAN variant. Trained via WGAN-GP objective for training stability."
+    },
+    {
+      "id": "discriminator",
+      "label": "Discriminator (D)",
+      "icon": "ShieldCheck",
+      "color": "#EA580C",
+      "position": { "col": 3, "row": 1 },
+      "purpose": "Distinguishes real malware feature vectors from GAN-generated synthetic ones.",
+      "inputs": ["Feature vector x (real or synthetic)", "Class label c (cGAN only)"],
+      "outputs": ["Validity score ∈ ℝ (Wasserstein distance proxy)"],
+      "trainingObjective": "Maximize Wasserstein distance between real and fake distributions. Gradient penalty enforces Lipschitz constraint.",
+      "details": "3-layer MLP (256→128→64→1). Spectral normalization. No sigmoid output (WGAN-GP). Class label appended in cGAN. Feature Matching Loss applied to intermediate activations."
+    },
+    {
+      "id": "classifier",
+      "label": "Classifier (C)",
+      "icon": "Tag",
+      "color": "#0F766E",
+      "position": { "col": 2, "row": 2 },
+      "purpose": "The main malware family classifier. Trained incrementally across 11 tasks, each introducing new malware classes.",
+      "inputs": ["Feature vector x ∈ ℝ²⁵⁶ (real or replayed)"],
+      "outputs": ["Class probability distribution over all seen classes"],
+      "trainingObjective": "Cross-entropy loss on both real current-task samples and replayed synthetic samples from all previous tasks.",
+      "details": "ResNet-style MLP with skip connections. Output head expands dynamically as new classes are introduced (from 10 classes at Task 1 to 100 at Task 11). Softmax output."
+    },
+    {
+      "id": "replay_pipeline",
+      "label": "Replay Pipeline",
+      "icon": "RefreshCw",
+      "color": "#7C3AED",
+      "position": { "col": 2, "row": 1 },
+      "purpose": "Manages replay memory by generating synthetic samples from old tasks and mixing with new task data during training.",
+      "inputs": ["Trained Generator G", "Current task data", "Previous class set"],
+      "outputs": ["Mixed training batch (real + synthetic)", "Updated Generator G′"],
+      "trainingObjective": "No direct loss. Orchestrates GAN generation, optional L1_C_Mean filtering (paper only), and batch composition.",
+      "details": "For each new task: (1) Generate N synthetic samples per old class using G, (2) In paper: filter by L1 distance to class centroid, (3) In cGAN: skip filtering — class label ensures correctness, (4) Combine with real new-task data, (5) Train classifier on combined batch, (6) Retrain G on combined data."
+    }
+  ],
+  "connections": [
+    { "from": "generator", "to": "replay_pipeline", "label": "Synthetic samples" },
+    { "from": "replay_pipeline", "to": "classifier", "label": "Mixed batch" },
+    { "from": "discriminator", "to": "generator", "label": "Adversarial gradient" },
+    { "from": "classifier", "to": "replay_pipeline", "label": "Class boundaries" }
+  ]
+}

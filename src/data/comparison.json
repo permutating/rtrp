@@ -1,0 +1,70 @@
+{
+  "rows": [
+    {
+      "attribute": "Generator Input",
+      "paper": "Noise vector z ~ N(0,1) only",
+      "ours": "Noise z + class label c (concatenated)",
+      "advantage": "ours"
+    },
+    {
+      "attribute": "Discriminator Input",
+      "paper": "Feature vector x only",
+      "ours": "Feature vector x + class label c",
+      "advantage": "ours"
+    },
+    {
+      "attribute": "Replay Strategy",
+      "paper": "Unconditional generation → filter by centroid distance",
+      "ours": "Class-conditioned generation → no filtering required",
+      "advantage": "ours"
+    },
+    {
+      "attribute": "Label Conditioning",
+      "paper": "None — class assigned post-hoc via L1_C_Mean",
+      "ours": "Explicit class conditioning during generation",
+      "advantage": "ours"
+    },
+    {
+      "attribute": "Filtering Requirement",
+      "paper": "L1_C_Mean centroid filtering required",
+      "ours": "No filtering needed",
+      "advantage": "ours"
+    },
+    {
+      "attribute": "Class Ambiguity",
+      "paper": "High — unconditional samples may belong to any class",
+      "ours": "None — every sample has an explicit class label",
+      "advantage": "ours"
+    },
+    {
+      "attribute": "Scalability to Many Classes",
+      "paper": "Degrades — filtering becomes unreliable at 100 classes",
+      "ours": "Scales — class conditioning remains precise",
+      "advantage": "ours"
+    },
+    {
+      "attribute": "Implementation Complexity",
+      "paper": "Simpler GAN architecture",
+      "ours": "Slightly more complex (class embedding layer)",
+      "advantage": "paper"
+    },
+    {
+      "attribute": "Mean Accuracy (11 Tasks)",
+      "paper": "41.2% (our reproduction)",
+      "ours": "72.0%",
+      "advantage": "ours"
+    },
+    {
+      "attribute": "vs. Paper Target",
+      "paper": "54.5% (reported in paper)",
+      "ours": "72.0% (+17.5pp above target)",
+      "advantage": "ours"
+    },
+    {
+      "attribute": "Forgetting Rate",
+      "paper": "67.1%",
+      "ours": "28.6%",
+      "advantage": "ours"
+    }
+  ]
+}
